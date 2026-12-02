@@ -55,6 +55,15 @@ if (ENTRY.length < 1 || ENTRY.length > 60 || !ENTRY.trim() || ENTRY.includes('\n
 if (ENTRY !== ENTRY.trim()) {
   throw new Error('entry has leading or trailing whitespace');
 }
+// Parent revision (thinking_revised fix + robustness): a double space
+// would read as a typo inside a two-word name, and a digit would make
+// the boss name read like a username instead of a boss. Reject both.
+if (/  /.test(ENTRY)) {
+  throw new Error('entry contains a double space');
+}
+if (/\d/.test(ENTRY)) {
+  throw new Error('entry must not contain a digit');
+}
 if (ENTRY.trim().split(/\s+/).length > 3) {
   throw new Error('entry must be one to three words');
 }
